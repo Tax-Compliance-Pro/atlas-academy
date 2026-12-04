@@ -1,0 +1,3 @@
+import {db} from '@/lib/db';
+export type VerifiedLicense={id:string;title:string;seats:number;organization_id:string;organization_name:string};
+export async function purchasedLicenses(profileId:string):Promise<VerifiedLicense[]>{const sql=db();return await sql`SELECT l.id,p.title,l.seats_purchased AS seats,l.organization_id,o.name AS organization_name FROM academy_licenses l JOIN academy_products p ON p.id=l.product_id JOIN academy_organizations o ON o.id=l.organization_id WHERE l.purchaser_profile_id=${profileId} AND l.status='ACTIVE' AND l.starts_at<=now() AND (l.expires_at IS NULL OR l.expires_at>now()) ORDER BY o.name,p.title` as VerifiedLicense[];}
